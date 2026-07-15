@@ -3,12 +3,14 @@ import LoginScreen from './components/LoginScreen.jsx'
 import Layout from './components/Layout.jsx'
 import CapturaWizard from './components/CapturaWizard.jsx'
 import ConsultaPage from './components/ConsultaPage.jsx'
+import MulticomunitariasPage from './components/MulticomunitariasPage.jsx'
 import ReportesPage from './components/ReportesPage.jsx'
 import ReporteDetalle from './components/ReporteDetalle.jsx'
 import AdminUsuarios from './components/AdminUsuarios.jsx'
 import { storage } from './storage.js'
 import { USUARIOS_DEMO } from './data/usuarios.js'
 import { BRIGADAS_INICIALES } from './data/seedBrigadas.js'
+import { MULTICOMUNITARIAS_INICIALES } from './data/seedMulticomunitarias.js'
 import { normalizaCaptura } from './data/transform.js'
 
 export default function App() {
@@ -112,6 +114,7 @@ export default function App() {
         )
       )}
       {pagina === 'consulta' && <ConsultaPage brigadas={todasLasBrigadas} onVer={setBrigadaSeleccionada} />}
+      {pagina === 'multicomunitarias' && <MulticomunitariasPage rutas={MULTICOMUNITARIAS_INICIALES} />}
       {pagina === 'reportes' && <ReportesPage brigadas={todasLasBrigadas} />}
       {pagina === 'usuarios' && <AdminUsuarios usuarios={usuarios} onAgregar={agregarUsuario} onEliminar={eliminarUsuario} />}
     </Layout>

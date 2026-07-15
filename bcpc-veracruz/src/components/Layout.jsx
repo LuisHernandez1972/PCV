@@ -1,11 +1,12 @@
 import React, { useState } from 'react'
-import { ClipboardList, Search, BarChart3, Users, LogOut, Menu, X } from 'lucide-react'
+import { ClipboardList, Search, BarChart3, Users, LogOut, Menu, X, Route } from 'lucide-react'
 import LogoSlot from './LogoSlot.jsx'
 import { ROLES } from '../data/usuarios.js'
 
 const ITEMS = [
   { key: 'captura', label: 'Captura', icon: ClipboardList },
   { key: 'consulta', label: 'Consulta', icon: Search },
+  { key: 'multicomunitarias', label: 'Multicomunitarias', icon: Route },
   { key: 'reportes', label: 'Reportes', icon: BarChart3 },
   { key: 'usuarios', label: 'Usuarios', icon: Users },
 ]
@@ -13,6 +14,7 @@ const ITEMS = [
 const TITULOS = {
   captura: 'Captura de brigadas',
   consulta: 'Consulta de brigadas',
+  multicomunitarias: 'Brigadas multicomunitarias',
   reportes: 'Reportes y estadísticas',
   usuarios: 'Administración de usuarios',
 }

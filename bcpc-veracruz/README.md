@@ -11,6 +11,9 @@ de Protección Civil del Estado de Veracruz.
   municipios/localidades de Veracruz.
 - **Consulta**: búsqueda y filtros por región, municipio, tipo de brigada y estatus,
   sobre las brigadas ya existentes en la base de datos estatal más las que captures aquí.
+- **Multicomunitarias**: las 7 rutas que cubren varias localidades a la vez
+  (75 localidades en total), con su diagnóstico de vulnerabilidad, alerta
+  comunitaria, puntos de reunión y semáforo de violencia familiar.
 - **Reportes**: estadísticas y gráficas con tres alcances — total estatal, por
   municipio o por localidad — listas para imprimir/guardar como PDF.
 - **Usuarios** (solo Administrador Senior): alta y baja de cuentas.
@@ -38,23 +41,32 @@ Es un paso de 2 minutos de tu lado:
 
 ## 2. Datos ya cargados
 
-La app viene precargada con **2,148 brigadas reales** de tu base de datos
-(`BD_BC_SPC_BASE_2018-2025.xlsx`) y el catálogo completo de **212 municipios /
-19,845 localidades** de Veracruz (`BD_BC_SPC_ITER_2020.xlsx`).
+La app viene precargada con **2,148 brigadas reales**, reconciliadas contra
+tu archivo más reciente (`BD_BC_SPC_BASE_2018-2025.xlsx`, 418 columnas) —
+validé cada campo contra la versión anterior antes de reemplazarla, incluida
+una corrección de formato en `claveMunicipio`, `ámbito` y `prioritario` para
+que los registros importados y los capturados en el wizard se comporten
+igual en Consulta y Reportes. También incluye el catálogo completo de **212
+municipios / 19,845 localidades** (`BD_BC_SPC_ITER_2020.xlsx`) y las **7
+rutas multicomunitarias** (`BD_BC_SPC_B__MULTICOMUNITARIAS.xlsx`, 75
+localidades cubiertas).
+
+`BD_BC_SPC_ITER.xlsx` (el catálogo de 27,590 localidades sin sufijo "_2020")
+todavía no está incorporado — no me quedó claro qué representa frente al de
+2020, así que lo dejé fuera hasta que me digas qué es. `BD_BC_SPC_LISTADO.xlsx`
+parece una hoja de trabajo/cotejo, no una fuente adicional de datos.
 
 **Aviso importante:** por protección de datos personales, este prototipo **no**
 incluye nombres, teléfonos ni correos de coordinadores, brigadistas o vocales —
-esas columnas existían en tu Excel original pero las excluí a propósito antes
-de generar el proyecto, porque el código se sube a un repositorio de GitHub y,
-potencialmente, a un sitio web público. Publicar ahí los datos de contacto de
-más de 2,000 personas sería una violación real a la Ley General de Protección
-de Datos Personales en Posesión de Sujetos Obligados. El formulario de captura
-sí tiene esos campos para las brigadas nuevas que captures tú mismo, con el
-consentimiento correspondiente.
+esas columnas existen en tu Excel original pero se excluyen a propósito antes
+de generar el proyecto, porque el código se sube a un repositorio de GitHub y
+se empaqueta dentro de un APK que va a circular en celulares de campo — en
+ambos casos, cualquiera con el archivo puede extraer esos datos. El
+formulario de captura sí tiene esos campos para las brigadas nuevas que
+captures tú mismo.
 
-Cuando tengan un backend real (ver Etapa 2 abajo), ahí sí tiene sentido migrar
-la base completa con datos de contacto, porque quedaría protegida por
-autenticación en vez de visible en el código fuente.
+El plan para esos datos de contacto ya no es solo una idea a futuro: ver
+`supabase/` — ahí está el esquema listo para cuando crees el proyecto.
 
 ## 3. Cómo correrlo en tu computadora
 
@@ -99,26 +111,62 @@ en su lugar y continúa con el `push`.
 Ahora mismo cada dato capturado se guarda solo en el navegador de quien lo
 captura — el celular de un capturista y la computadora de un administrador
 **no se ven entre sí**. Para compartir información de verdad entre todos los
-usuarios se necesita una base de datos real (Supabase o Firebase para algo
-rápido sin programar servidor desde cero, o un desarrollo a la medida con el
-equipo de TI del estado). Esto también es el momento de:
-- Reemplazar el login de prueba por autenticación real.
-- Migrar los datos de contacto completos (nombres/teléfonos) protegidos por esa autenticación.
+usuarios se necesita una base de datos real.
 
-## Etapa 3 — Google Play / App Store (opcional)
+Ya está listo el esquema para la parte de datos de contacto sensibles —
+ver `supabase/schema.sql` y sigue los pasos de `supabase/SETUP.md` para
+crear el proyecto (25 USD/mes en el plan Pro; el gratuito se pausa tras 7
+días sin uso, mal augurio para una herramienta de emergencias). El resto de
+la información (municipio, riesgos, demografía, equipamiento) sigue
+funcionando local y sin conexión — solo nombre/teléfono/correo de contactos
+pasa a requerir sesión iniciada, para cumplir con la Ley General de
+Protección de Datos Personales en Posesión de Sujetos Obligados.
 
-Requiere envolver el proyecto con Capacitor, cuenta de Google Play (~25 USD,
-pago único), cuenta de Apple Developer (~99 USD/año), una Mac con Xcode, y
-pasar la revisión de cada tienda. Normalmente lo hace alguien con experiencia
-en desarrollo móvil — no es algo que se genere desde un chat.
+Cuando tengas el proyecto de Supabase creado, aviso y conecto:
+- El login real (reemplazando las 3 cuentas de prueba).
+- El wizard de captura y las pantallas de consulta, para leer/escribir
+  contactos ahí en vez de dejarlos fuera.
+
+## Etapa 3 — Distribución nativa (Android / iOS, sin tiendas de apps)
+
+Decisión ya tomada: sin autorización institucional para publicar en Google
+Play / App Store, así que la app se distribuye directo.
+
+**Android** es simple: un archivo APK, compartido e instalado manualmente en
+cada tablet o celular ("instalar de origen desconocido").
+
+**iOS** no tiene un equivalente tan directo — ahí conviene tener las
+expectativas claras desde ahora. La opción que mejor encaja con "app interna
+de gobierno, sin tienda pública" es **Apple Business Manager con distribución
+de Custom Apps**: se distribuye de forma privada solo a los dispositivos de
+la SPC, sin pasar por el App Store público, usando la cuenta estándar de
+Apple Developer (99 USD/año) — no la Enterprise. Dos alternativas, con más
+fricción:
+- **Ad-Hoc**: hasta 100 dispositivos, cada uno registrado a mano por su
+  identificador único (UDID) — funciona para un piloto chico, pesado para
+  todo el estado.
+- **Apple Developer Enterprise Program** (299 USD/año): pensado para esto,
+  pero Apple exige que la organización tenga 100+ empleados y revisa cada
+  solicitud para confirmar que Business Manager/Ad-Hoc no te alcanzan
+  primero — es la ruta más pesada, no la primera opción.
+
+Cualquiera de las tres requiere una Mac con Xcode para compilar y firmar —
+no es algo que se genere desde este chat.
+
+Esto es lo siguiente que voy a preparar (después de que el backend de
+contactos esté funcionando): envolver el proyecto con Capacitor y dejar
+listas las carpetas `android/` e `ios/` para que quien tenga el equipo Mac
++ Xcode + cuentas correspondientes haga la compilación final.
 
 ## Estructura del proyecto
 
 ```
 src/
   data/           catálogos (municipios, localidades, riesgos, recursos) y datos semilla
-  components/     pantallas y componentes de la app
+                  (incluye multicomunitarias_seed.json y su loader)
+  components/     pantallas y componentes de la app (incluye MulticomunitariasPage.jsx)
   App.jsx         enrutamiento y estado principal
   storage.js      guardado local (localStorage) — ver Etapa 2 para guardado compartido real
 public/logos/     coloca aquí los 2 logos oficiales (ver sección 1)
+supabase/         esquema SQL y guía de configuración para el backend de contactos (Etapa 2)
 ```

@@ -7,7 +7,7 @@ export const USUARIOS_DEMO = [
 ]
 
 export const ROLES = {
-  capturista: { nombre: 'Capturista', paginas: ['captura', 'consulta'] },
-  administrador: { nombre: 'Administrador', paginas: ['consulta', 'reportes'] },
-  senior: { nombre: 'Administrador Senior', paginas: ['captura', 'consulta', 'reportes', 'usuarios'] },
+  capturista: { nombre: 'Capturista', paginas: ['captura', 'consulta', 'multicomunitarias'] },
+  administrador: { nombre: 'Administrador', paginas: ['consulta', 'multicomunitarias', 'reportes'] },
+  senior: { nombre: 'Administrador Senior', paginas: ['captura', 'consulta', 'multicomunitarias', 'reportes', 'usuarios'] },
 }

@@ -1,0 +1,14 @@
+Coloca aquí los 2 archivos de logo oficiales, con estos nombres exactos:
+
+  logo-proteccion-civil.png     (logo de la Secretaría de Protección Civil de Veracruz)
+  logo-gobierno-veracruz.png    (logo del Gobierno del Estado de Veracruz)
+
+En cuanto los archivos existan con esos nombres, la app los usa automáticamente
+en el login, el menú lateral y los reportes impresos — no hay que tocar código.
+
+Si no los tienes a la mano, puedes conseguirlos en:
+  - https://www.veracruz.gob.mx/proteccioncivil/  (logo de Protección Civil)
+  - Comunicación Social de la Secretaría (manual de identidad 2024-2030),
+    para el logo oficial vigente del Gobierno del Estado.
+
+Formato recomendado: PNG con fondo transparente, mínimo 200x200px.
